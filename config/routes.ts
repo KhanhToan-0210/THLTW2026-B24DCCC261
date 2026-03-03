@@ -42,7 +42,18 @@
 		icon: 'OrderedListOutlined',
 		component: './TodoList',
 	},
-
+	{
+        path: '/doan-so',
+        name: 'Đoán Số',
+        icon: 'QuestionCircleOutlined',
+        component: './DoanSo',
+    },
+	{
+        path: '/quan-ly-hoc-tap',
+        name: 'Quản Lý Học Tập',
+        icon: 'BookOutlined',
+        component: './QuanLyHocTap',
+    },
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
