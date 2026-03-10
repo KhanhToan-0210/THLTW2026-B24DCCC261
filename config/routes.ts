@@ -54,6 +54,18 @@
         icon: 'BookOutlined',
         component: './QuanLyHocTap',
     },
+	{
+        path: '/keo-bua-bao',
+        name: 'Kéo Búa Bao',
+        icon: 'TrophyOutlined', // Icon chiếc cúp
+        component: './KeoBuaBao',
+    },
+	{
+        path: '/ngan-hang-cau-hoi',
+        name: 'Ngân hàng Câu hỏi',
+        icon: 'DatabaseOutlined', 
+        component: './NganHangCauHoi',
+    },
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',

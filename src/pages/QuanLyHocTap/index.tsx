@@ -4,7 +4,7 @@ import { Tabs, Table, Button, Modal, Form, Input, InputNumber, Select, Popconfir
 const { TabPane } = Tabs;
 const { Option } = Select;
 
-// 1. KHAI BÁO KIỂU DỮ LIỆU
+
 interface Subject {
   id: string;
   name: string;
@@ -32,21 +32,21 @@ const QuanLyHocTap: React.FC = () => {
   const [formSession] = Form.useForm();
   const [formGoal] = Form.useForm();
 
-  // 2. STATES DỮ LIỆU
+
   const [subjects, setSubjects] = useState<Subject[]>(defaultSubjects);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [goals, setGoals] = useState<Record<string, number>>({});
 
-  // 3. STATES ĐIỀU KHIỂN MODAL & TRẠNG THÁI SỬA
+
   const [isSubjectModalVisible, setIsSubjectModalVisible] = useState(false);
   const [isSessionModalVisible, setIsSessionModalVisible] = useState(false);
   const [isGoalModalVisible, setIsGoalModalVisible] = useState(false);
 
-  // Lưu trữ ID của mục đang được sửa (Nếu null nghĩa là đang Thêm mới)
+
   const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
   const [editingSession, setEditingSession] = useState<Session | null>(null);
 
-  // 4. ĐỌC / LƯU LOCAL STORAGE
+
   useEffect(() => {
     const savedSubjects = localStorage.getItem('study_subjects');
     const savedSessions = localStorage.getItem('study_sessions');
@@ -63,20 +63,20 @@ const QuanLyHocTap: React.FC = () => {
     localStorage.setItem('study_goals', JSON.stringify(goals));
   }, [subjects, sessions, goals]);
 
-  // --- HANDLERS: MÔN HỌC ---
+
   const handleOpenEditSubject = (record: Subject) => {
     setEditingSubject(record);
-    formSubject.setFieldsValue(record); // Điền dữ liệu cũ vào form
+    formSubject.setFieldsValue(record); 
     setIsSubjectModalVisible(true);
   };
 
   const handleSaveSubject = (values: any) => {
     if (editingSubject) {
-      // Đang ở chế độ Sửa
+        
       setSubjects(subjects.map(sub => sub.id === editingSubject.id ? { ...sub, name: values.name } : sub));
       message.success('Cập nhật môn học thành công!');
     } else {
-      // Đang ở chế độ Thêm mới
+
       const newSubject: Subject = { id: Date.now().toString(), name: values.name };
       setSubjects([...subjects, newSubject]);
       message.success('Thêm môn học thành công!');
@@ -95,16 +95,16 @@ const QuanLyHocTap: React.FC = () => {
     formSubject.resetFields();
   };
 
-  // --- HANDLERS: BUỔI HỌC ---
+
   const handleOpenEditSession = (record: Session) => {
     setEditingSession(record);
-    formSession.setFieldsValue(record); // Điền dữ liệu cũ vào form
+    formSession.setFieldsValue(record); 
     setIsSessionModalVisible(true);
   };
 
   const handleSaveSession = (values: any) => {
     if (editingSession) {
-      // Cập nhật buổi học cũ (giữ nguyên ngày giờ gốc)
+
       setSessions(sessions.map(ses => ses.id === editingSession.id ? {
         ...ses,
         subjectId: values.subjectId,
@@ -114,7 +114,7 @@ const QuanLyHocTap: React.FC = () => {
       } : ses));
       message.success('Cập nhật tiến độ thành công!');
     } else {
-      // Thêm buổi học mới
+
       const today = new Date();
       const currentMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
       const newSession: Session = {
@@ -143,7 +143,7 @@ const QuanLyHocTap: React.FC = () => {
     formSession.resetFields();
   };
 
-  // --- HANDLERS: MỤC TIÊU ---
+
   const handleSetGoal = (values: any) => {
     const today = new Date();
     const currentMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
@@ -167,7 +167,7 @@ const QuanLyHocTap: React.FC = () => {
     return { target, current: currentDuration, percent };
   };
 
-  // 5. CẤU HÌNH CỘT CHO BẢNG
+
   const subjectColumns = [
     { title: 'Tên môn học', dataIndex: 'name', key: 'name' },
     {
@@ -208,7 +208,7 @@ const QuanLyHocTap: React.FC = () => {
   const today = new Date();
   const currentMonthStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
 
-  // 6. GIAO DIỆN CHÍNH
+
   return (
     <div style={{ padding: 24, background: '#fff', minHeight: '80vh' }}>
       <h2>Quản lý Tiến độ Học tập</h2>
@@ -252,9 +252,8 @@ const QuanLyHocTap: React.FC = () => {
         </TabPane>
       </Tabs>
 
-      {/* --- CÁC CỬA SỔ BẬT LÊN (MODALS) --- */}
-      
-      {/* Modal Môn Học */}
+
+
       <Modal 
         title={editingSubject ? "Sửa môn học" : "Thêm môn học"} 
         visible={isSubjectModalVisible} 
@@ -268,7 +267,7 @@ const QuanLyHocTap: React.FC = () => {
         </Form>
       </Modal>
 
-      {/* Modal Buổi Học */}
+
       <Modal 
         title={editingSession ? "Sửa buổi học" : "Thêm buổi học"} 
         visible={isSessionModalVisible} 
@@ -293,7 +292,7 @@ const QuanLyHocTap: React.FC = () => {
         </Form>
       </Modal>
 
-      {/* Modal Mục Tiêu */}
+
       <Modal 
         title="Thiết lập mục tiêu" 
         visible={isGoalModalVisible} 
