@@ -66,6 +66,12 @@
         icon: 'DatabaseOutlined', 
         component: './NganHangCauHoi',
     },
+	{
+        path: '/dat-lich-dich-vu',
+        name: 'Quản lý Dịch vụ',
+        icon: 'ScheduleOutlined', 
+        component: './DatLichDichVu',
+    },
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
