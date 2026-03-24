@@ -72,6 +72,12 @@
         icon: 'ScheduleOutlined', 
         component: './DatLichDichVu',
     },
+	{
+        path: '/quan-ly-van-bang',
+        name: 'Quản lý Văn bằng',
+        icon: 'SafetyCertificateOutlined', 
+        component: './QuanLyVanBang',
+    },
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
