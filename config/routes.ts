@@ -84,6 +84,12 @@
     	icon: 'TeamOutlined', 
     	component: './QuanLyCauLacBo',
 	},
+	{
+    path: '/ke-hoach-du-lich',
+    name: 'Kế hoạch Du lịch',
+    icon: 'CompassOutlined', 
+    component: './LapKeHoachDuLich',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
