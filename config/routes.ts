@@ -90,6 +90,12 @@
     icon: 'CompassOutlined', 
     component: './LapKeHoachDuLich',
 	},
+	{
+    path: '/quan-ly-khoa-hoc',
+    name: 'Quản lý Khóa học',
+    icon: 'BookOutlined', 
+    component: './QuanLyKhoaHoc',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
