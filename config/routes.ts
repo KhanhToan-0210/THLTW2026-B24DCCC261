@@ -96,6 +96,12 @@
     icon: 'BookOutlined', 
     component: './QuanLyKhoaHoc',
 	},
+	{
+    path: '/quan-ly-blog',
+    name: 'Quản lý Blog',
+    icon: 'EditOutlined', 
+    component: './QuanLyBlog',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
