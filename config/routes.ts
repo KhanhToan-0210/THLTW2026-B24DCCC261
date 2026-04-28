@@ -102,6 +102,12 @@
     icon: 'EditOutlined', 
     component: './QuanLyBlog',
 	},
+	{
+    path: '/theo-doi-suc-khoe',
+    name: 'Sức khỏe & Thể dục',
+    icon: 'HeartOutlined', 
+    component: './TheoDoiSucKhoe',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
