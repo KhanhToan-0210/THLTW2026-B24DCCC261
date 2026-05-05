@@ -108,6 +108,12 @@
     icon: 'HeartOutlined', 
     component: './TheoDoiSucKhoe',
 	},
+	{
+    path: '/quan-ly-cong-viec',
+    name: 'Quản lý Công việc',
+    icon: 'ProjectOutlined', 
+    component: './QuanLyCongViec',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
